@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田中 陽斗 ◆ 佐藤 葵 — Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+img{display:block;max-width:100%}
+
+:root{
+  --bg:    oklch(96% .009 78);
+  --surf:  oklch(93% .012 75);
+  --text:  oklch(22% .015 55);
+  --text2: oklch(48% .012 58);
+  --text3: oklch(65% .010 65);
+  --br:    oklch(56% .055 72);
+  --br-l:  oklch(88% .022 78);
+  --line:  oklch(85% .016 75);
+  --yd:'Yeseva One',serif;
+  --jp:'Noto Serif JP',serif;
+  --ui:'Jost',sans-serif;
+}
+
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--jp);font-weight:300;
+  line-height:1.8;-webkit-font-smoothing:antialiased;
+}
+
+/* ═══ NAV ═══ */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:color-mix(in oklch,var(--bg) 94%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  height:56px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  font-family:var(--yd);font-size:.95rem;
+  color:var(--text);letter-spacing:.03em;white-space:nowrap;
+}
+.nav-brand em{color:var(--br);font-style:normal;margin:0 .25em;font-size:.8em}
+.nav-links{display:flex}
+.nav-links a{
+  font-family:var(--ui);font-size:.62rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text3);text-decoration:none;
+  padding:0 14px;height:56px;
+  display:flex;align-items:center;
+  border-left:1px solid var(--line);
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--br)}
+
+/* hamburger */
+.nav-toggle{
+  display:none;flex-direction:column;
+  justify-content:center;gap:5px;
+  background:none;border:none;cursor:pointer;
+  padding:8px;width:36px;height:36px;
+}
+.nav-toggle span{
+  display:block;width:20px;height:1px;
+  background:var(--text);
+  transition:transform .3s,opacity .3s;
+  transform-origin:center;
+}
+.nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav.open .nav-toggle span:nth-child(2){opacity:0}
+.nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* mobile drawer */
+.nav-drawer{
+  display:none;
+  position:fixed;top:56px;left:0;right:0;
+  background:var(--bg);border-bottom:1px solid var(--line);
+  z-index:199;flex-direction:column;
+}
+.nav-drawer.open{display:flex}
+.nav-drawer a{
+  font-family:var(--ui);font-size:.7rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--text2);text-decoration:none;
+  padding:16px 32px;border-top:1px solid var(--line);
+  display:block;
+}
+.nav-drawer a:active{color:var(--br)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+}
+
+/* ═══ SHARED DECO ═══ */
+.corner{position:absolute;width:48px;height:48px;pointer-events:none}
+.corner.tl{top:20px;left:20px;border-top:1px solid var(--br-l);border-left:1px solid var(--br-l)}
+.corner.tr{top:20px;right:20px;border-top:1px solid var(--br-l);border-right:1px solid var(--br-l)}
+.corner.bl{bottom:20px;left:20px;border-bottom:1px solid var(--br-l);border-left:1px solid var(--br-l)}
+.corner.br{bottom:20px;right:20px;border-bottom:1px solid var(--br-l);border-right:1px solid var(--br-l)}
+
+.adeco{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:16px 0;
+}
+.adeco::before,.adeco::after{
+  content:'';flex:1;max-width:64px;height:1px;background:var(--line);
+}
+.adeco-d{
+  width:7px;height:7px;
+  border:1px solid var(--br);
+  transform:rotate(45deg);flex-shrink:0;
+}
+
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-tag{
+  font-family:var(--ui);font-size:.6rem;
+  letter-spacing:.45em;text-transform:uppercase;
+  color:var(--br);display:block;margin-bottom:8px;
+}
+.sec-title{
+  font-family:var(--yd);
+  font-size:clamp(1.7rem,4vw,2.6rem);
+  color:var(--text);line-height:1.15;
+}
+
+/* section spacing */
+.sec{padding:80px 40px}
+@media(max-width:640px){.sec{padding:64px 20px}}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100svh;background:var(--bg);
+  position:relative;overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 380px 1fr;
+  align-items:center;padding:80px 48px;gap:32px;
+}
+.hero-left{text-align:right}
+.hero-eyebrow{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.5em;text-transform:uppercase;
+  color:var(--br);margin-bottom:24px;display:block;
+}
+.hero-names{
+  font-family:var(--yd);
+  font-size:clamp(2.2rem,4.5vw,4.5rem);
+  line-height:1.1;color:var(--text);
+}
+.hero-amp{
+  display:block;font-family:var(--yd);
+  font-size:.5em;color:var(--br);margin:.18em 0;
+}
+.hero-rule{width:36px;height:1px;background:var(--br);margin:20px 0 20px auto}
+.hero-date{
+  font-family:var(--jp);font-weight:300;
+  font-size:.875rem;letter-spacing:.12em;
+  color:var(--text2);line-height:2;
+}
+.hero-center img{
+  width:100%;height:520px;
+  object-fit:cover;object-position:center top;
+}
+.hero-right{
+  font-family:var(--ui);font-size:.62rem;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:var(--text3);writing-mode:vertical-rl;
+}
+
+@media(max-width:860px){
+  .hero{
+    grid-template-columns:1fr;
+    padding:72px 24px 56px;
+    text-align:center;gap:0;
+    align-content:center;
+  }
+  .hero-left{text-align:center;order:2;margin-top:28px}
+  .hero-center{order:1}
+  .hero-rule{margin:20px auto}
+  .hero-right{display:none}
+  .hero-center img{height:360px}
+  .hero .corner.tl,.hero .corner.tr,.hero .corner.bl,.hero .corner.br{width:32px;height:32px;top:12px;left:12px}
+  .hero .corner.tr{top:12px;right:12px;left:auto}
+  .hero .corner.bl{top:auto;bottom:12px}
+  .hero .corner.br{top:auto;bottom:12px;left:auto;right:12px}
+}
+
+/* ═══ MESSAGE ═══ */
+.message{background:var(--surf);text-align:center}
+.message-inner{max-width:660px;margin:0 auto}
+.message-text{
+  font-family:var(--jp);font-weight:300;
+  font-size:clamp(.88rem,1.6vw,1rem);
+  line-height:2.6;color:var(--text2);
+}
+.message-sig{
+  font-family:var(--yd);font-size:1.2rem;
+  color:var(--text);margin-top:28px;letter-spacing:.06em;
+}
+.message-photo{
+  width:100%;max-width:320px;height:220px;
+  object-fit:cover;object-position:center 30%;
+  margin:36px auto 0;
+}
+
+/* ═══ STORY ═══ */
+.story{background:var(--bg)}
+.story-inner{max-width:940px;margin:0 auto}
+.story-items{display:flex;flex-direction:column;gap:64px}
+
+.story-item{
+  display:grid;
+  grid-template-columns:72px 1fr 340px;
+  gap:0 36px;align-items:start;
+}
+.story-item.rev{grid-template-columns:340px 1fr 72px}
+.story-item.rev .si-num{order:3;text-align:right}
+.story-item.rev .si-body{order:2}
+.story-item.rev .si-photo{order:1}
+
+.si-num{
+  font-family:var(--yd);font-size:4rem;
+  line-height:1;color:var(--br-l);padding-top:4px;
+}
+.si-body{padding-top:4px}
+.si-year{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.35em;text-transform:uppercase;
+  color:var(--br);margin-bottom:10px;display:block;
+}
+.si-h{
+  font-family:var(--yd);font-size:1.4rem;
+  color:var(--text);margin-bottom:10px;
+}
+.si-p{
+  font-family:var(--jp);font-weight:300;
+  font-size:.875rem;line-height:2.1;
+  color:var(--text2);max-width:40ch;
+}
+.si-photo img{
+  width:100%;height:240px;
+  object-fit:cover;object-position:center top;
+}
+.si-blank{width:100%;height:240px;background:var(--surf)}
+
+@media(max-width:760px){
+  .story-item,.story-item.rev{
+    grid-template-columns:56px 1fr;
+    gap:0 20px;
+  }
+  .story-item.rev .si-num,.story-item.rev .si-body,.story-item.rev .si-photo{order:unset}
+  .si-photo,.si-blank,.story-item.rev .si-photo{
+    grid-column:1/-1;margin-top:20px;
+  }
+  .si-photo img,.si-blank{height:200px}
+  .si-num{font-size:3rem}
+}
+
+/* ═══ Q&A ═══ */
+.qa{background:var(--surf)}
+.qa-inner{max-width:900px;margin:0 auto}
+.qa-list{display:flex;flex-direction:column}
+
+.qa-item{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:0 40px;
+  padding:36px 0;
+  border-top:1px solid var(--line);
+  align-items:start;
+}
+.qa-item:last-child{border-bottom:1px solid var(--line)}
+
+.qa-left{}
+.qa-num{
+  font-family:var(--yd);font-size:3.2rem;
+  line-height:1;color:var(--br-l);display:block;margin-bottom:8px;
+}
+.qa-q{
+  font-family:var(--jp);font-weight:400;
+  font-size:.9rem;color:var(--text);line-height:1.6;
+}
+
+.qa-answers{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  padding-top:4px;
+}
+.qa-who{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.4em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:8px;
+}
+.qa-who.groom{color:var(--br)}
+.qa-who.bride{color:var(--text3)}
+.qa-who::before{
+  content:'';display:inline-block;
+  width:5px;height:5px;
+  border:1px solid currentColor;
+  transform:rotate(45deg);flex-shrink:0;
+}
+.qa-ans-text{
+  font-family:var(--jp);font-weight:300;
+  font-size:.875rem;line-height:2;
+  color:var(--text2);
+}
+
+@media(max-width:680px){
+  .qa-item{grid-template-columns:1fr;gap:16px}
+  .qa-num{font-size:2.4rem}
+  .qa-answers{grid-template-columns:1fr;gap:20px}
+}
+
+/* ═══ SCHEDULE ═══ */
+.schedule{background:var(--bg)}
+.sch-inner{max-width:780px;margin:0 auto}
+.sch-grid{
+  display:grid;grid-template-columns:1fr 1px 1fr;gap:0 40px;
+}
+.sch-vline{
+  background:var(--line);position:relative;
+}
+.sch-vline::before,.sch-vline::after{
+  content:'';position:absolute;
+  left:50%;width:9px;height:9px;
+  border:1px solid var(--br);background:var(--bg);
+  transform:translateX(-50%) rotate(45deg);
+}
+.sch-vline::before{top:6px}
+.sch-vline::after{bottom:6px}
+
+.sch-item{}
+.sch-item:first-child{text-align:right}
+.sch-label{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--br);margin-bottom:8px;display:block;
+}
+.sch-time{
+  font-family:var(--yd);
+  font-size:clamp(2.5rem,6vw,4rem);
+  line-height:1;color:var(--text);margin-bottom:12px;
+}
+.sch-title{
+  font-family:var(--yd);font-size:1.2rem;
+  color:var(--text);margin-bottom:10px;
+}
+.sch-detail{
+  font-family:var(--jp);font-weight:300;
+  font-size:.84rem;color:var(--text2);line-height:2;
+}
+
+@media(max-width:600px){
+  .sch-grid{grid-template-columns:1fr;gap:40px}
+  .sch-vline{display:none}
+  .sch-item:first-child{text-align:left}
+}
+
+/* ═══ MENU ═══ */
+.menu{background:var(--surf)}
+.menu-inner{max-width:580px;margin:0 auto;text-align:center}
+.menu-card{
+  border:1px solid var(--line);
+  padding:48px 56px;position:relative;
+}
+@media(max-width:600px){.menu-card{padding:40px 28px}}
+.menu-card .corner{width:32px;height:32px}
+.menu-card .corner.tl{top:14px;left:14px}
+.menu-card .corner.tr{top:14px;right:14px}
+.menu-card .corner.bl{bottom:14px;left:14px}
+.menu-card .corner.br{bottom:14px;right:14px}
+
+.menu-course{margin-bottom:28px}
+.menu-course:last-child{margin-bottom:0}
+.mc-name{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--br);margin-bottom:5px;display:block;
+}
+.mc-jp{
+  font-family:var(--jp);font-weight:400;
+  font-size:.95rem;color:var(--text);margin-bottom:3px;
+}
+.mc-desc{
+  font-family:var(--jp);font-weight:300;
+  font-size:.78rem;color:var(--text3);line-height:1.8;
+}
+.menu-hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+
+/* ═══ SEATING ═══ */
+.seating{background:var(--bg)}
+.seating-inner{max-width:920px;margin:0 auto}
+.seating-room{
+  border:1px solid var(--line);
+  padding:44px 36px;position:relative;
+}
+.seating-room .corner{width:32px;height:32px}
+.seating-room .corner.tl{top:14px;left:14px}
+.seating-room .corner.tr{top:14px;right:14px}
+.seating-room .corner.bl{bottom:14px;left:14px}
+.seating-room .corner.br{bottom:14px;right:14px}
+
+.seat-head{
+  text-align:center;margin-bottom:40px;
+  padding-bottom:36px;border-bottom:1px solid var(--line);
+}
+.seat-head-label{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.4em;text-transform:uppercase;
+  color:var(--br);margin-bottom:8px;display:block;
+}
+.seat-head-names{
+  font-family:var(--yd);font-size:1.5rem;
+  color:var(--text);letter-spacing:.04em;
+}
+
+.seat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.seat-grid{grid-template-columns:1fr}}
+
+.seat-table{border:1px solid var(--line);padding:18px 20px}
+.st-label{
+  font-family:var(--ui);font-size:.56rem;
+  letter-spacing:.32em;text-transform:uppercase;
+  color:var(--br);margin-bottom:6px;display:block;
+}
+.st-name{
+  font-family:var(--yd);font-size:.95rem;
+  color:var(--text);margin-bottom:10px;
+}
+.st-guests{
+  list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;
+}
+.st-guests li{
+  font-family:var(--jp);font-weight:300;
+  font-size:.78rem;color:var(--text2);
+  display:flex;align-items:center;gap:5px;
+}
+.st-guests li::before{
+  content:'◆';font-size:.45em;color:var(--br);
+}
+
+.seat-entrance{
+  text-align:center;margin-top:36px;
+  padding-top:28px;border-top:1px solid var(--line);
+}
+.seat-entrance span{
+  font-family:var(--ui);font-size:.58rem;
+  letter-spacing:.4em;color:var(--text3);
+}
+
+/* ═══ GALLERY ═══ */
+.gallery{background:var(--surf)}
+.gallery-inner{max-width:940px;margin:0 auto}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1.5fr 1.5fr;
+  grid-template-rows:240px 240px 210px;
+  gap:6px;
+}
+.gallery-item{overflow:hidden}
+.gallery-item:nth-child(1){grid-row:1/3}
+.gallery-item:nth-child(6){grid-column:1/-1}
+.gallery-item img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  transition:transform .6s cubic-bezier(.16,1,.3,1);
+}
+.gallery-item:hover img{transform:scale(1.04)}
+
+@media(max-width:640px){
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:180px 180px 180px 160px;
+    gap:4px;
+  }
+  .gallery-item:nth-child(1){grid-row:auto}
+  .gallery-item:nth-child(6){grid-column:auto}
+}
+
+/* ═══ FOOTER ═══ */
+footer{
+  background:var(--text);
+  padding:52px 32px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.ft-corner{position:absolute;width:40px;height:40px}
+.ft-corner.tl{top:16px;left:16px;border-top:1px solid oklch(38% .015 55);border-left:1px solid oklch(38% .015 55)}
+.ft-corner.tr{top:16px;right:16px;border-top:1px solid oklch(38% .015 55);border-right:1px solid oklch(38% .015 55)}
+.ft-names{
+  font-family:var(--yd);font-size:1.6rem;
+  color:oklch(92% .008 78);letter-spacing:.05em;margin-bottom:8px;
+}
+.ft-names em{color:oklch(60% .06 72);font-style:normal;margin:0 .3em;font-size:.8em}
+.ft-date{
+  font-family:var(--ui);font-size:.62rem;
+  letter-spacing:.32em;color:oklch(48% .012 60);
+}
+
+/* ═══ REVEAL ═══ */
+.rv{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .85s cubic-bezier(.16,1,.3,1),
+              transform .85s cubic-bezier(.16,1,.3,1);
+}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="nav">
+  <span class="nav-brand">田中 陽斗 <em>◆</em> 佐藤 葵</span>
+  <div class="nav-links">
+    <a href="#message">メッセージ</a>
+    <a href="#story">ストーリー</a>
+    <a href="#qa">Q&amp;A</a>
+    <a href="#schedule">スケジュール</a>
+    <a href="#menu">メニュー</a>
+    <a href="#seating">席次表</a>
+    <a href="#gallery">ギャラリー</a>
+  </div>
+  <button class="nav-toggle" aria-label="メニューを開く" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<nav class="nav-drawer" id="drawer">
+  <a href="#message" onclick="closeNav()">メッセージ</a>
+  <a href="#story" onclick="closeNav()">ストーリー</a>
+  <a href="#qa" onclick="closeNav()">Q&amp;A</a>
+  <a href="#schedule" onclick="closeNav()">スケジュール</a>
+  <a href="#menu" onclick="closeNav()">メニュー</a>
+  <a href="#seating" onclick="closeNav()">席次表</a>
+  <a href="#gallery" onclick="closeNav()">ギャラリー</a>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="hero-left">
+    <span class="hero-eyebrow">Wedding Invitation</span>
+    <h1 class="hero-names">
+      田中 陽斗
+      <span class="hero-amp">◆</span>
+      佐藤 葵
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-date">
+      2025年10月18日（土）<br>
+      ホテルグランドパレス東京<br>
+      東京都千代田区飯田橋
+    </p>
+  </div>
+  <div class="hero-center">
+    <img src="photos/結婚式の写真　カラードレス (1).jpg" alt="田中 陽斗 & 佐藤 葵">
+  </div>
+  <div class="hero-right">Haruto Tanaka · Aoi Sato · 2025</div>
+</section>
+
+<!-- ══════════════════════════════════
+     MESSAGE
+══════════════════════════════════ -->
+<section class="message sec" id="message">
+  <div class="message-inner">
+    <div class="rv">
+      <span class="sec-tag">Message</span>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="rv d1">
+      <p class="message-text">
+        この度、私たちは結婚することとなりました。<br>
+        ふたりで歩んできた日々への感謝と、<br>
+        これから始まる新しい旅への喜びを、<br>
+        大切な皆様とともに分かち合いたいと思います。<br>
+        どうぞ、笑顔でお越しいただければ幸いです。
+      </p>
+      <div class="adeco" style="margin-top:24px"><div class="adeco-d"></div></div>
+      <p class="message-sig">田中 陽斗　◆　佐藤 葵</p>
+    </div>
+    <div class="rv d2">
+      <img class="message-photo" src="photos/結婚式の写真.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STORY
+══════════════════════════════════ -->
+<section class="story sec" id="story">
+  <div class="story-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Our Story</span>
+      <h2 class="sec-title">ふたりのストーリー</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="story-items">
+      <div class="story-item rv">
+        <div class="si-num">01</div>
+        <div class="si-body">
+          <span class="si-year">2021 / April</span>
+          <h3 class="si-h">はじまりの出会い</h3>
+          <p class="si-p">共通の友人が開いた花見の席で、初めて顔を合わせました。咲き誇る桜の下で交わした言葉は、今でも鮮やかに心に残っています。何気ない会話の中に感じた不思議な親しみが、すべてのはじまりでした。</p>
+        </div>
+        <div class="si-photo">
+          <img src="photos/結婚式の写真 (1).jpg" alt="" style="object-position:center 20%">
+        </div>
+      </div>
+      <div class="story-item rev rv d1">
+        <div class="si-num">02</div>
+        <div class="si-body">
+          <span class="si-year">2021 / September</span>
+          <h3 class="si-h">交際のはじまり</h3>
+          <p class="si-p">夏の終わり、陽斗から想いを伝えました。ふたりで過ごす時間が増えるたびに、お互いの大切さを実感し、いつしか当たり前のそばにいる存在になっていきました。</p>
+        </div>
+        <div class="si-photo">
+          <img src="photos/フォトウエディング.jpg" alt="">
+        </div>
+      </div>
+      <div class="story-item rv d2">
+        <div class="si-num">03</div>
+        <div class="si-body">
+          <span class="si-year">2024 / March</span>
+          <h3 class="si-h">プロポーズ</h3>
+          <p class="si-p">満開の桜が咲いた公園で、ひざまずいて言葉を伝えました。「一緒にいてほしい」——葵の笑顔に、すべての答えがありました。その瞬間から、ふたりの新しい物語がはじまりました。</p>
+        </div>
+        <div class="si-photo">
+          <img src="photos/結婚　プロポーズシーン.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     Q & A
+══════════════════════════════════ -->
+<section class="qa sec" id="qa">
+  <div class="qa-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Q &amp; A</span>
+      <h2 class="sec-title">ふたりへの質問</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="qa-list">
+
+      <div class="qa-item rv">
+        <div class="qa-left">
+          <span class="qa-num">01</span>
+          <p class="qa-q">第一印象は？</p>
+        </div>
+        <div class="qa-answers">
+          <div>
+            <div class="qa-who groom">新郎 陽斗</div>
+            <p class="qa-ans-text">笑顔がとても素敵で、そばにいると不思議と落ち着く人だと思いました。</p>
+          </div>
+          <div>
+            <div class="qa-who bride">新婦 葵</div>
+            <p class="qa-ans-text">話しやすくて、穏やかで優しい雰囲気の人だと思いました。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item rv d1">
+        <div class="qa-left">
+          <span class="qa-num">02</span>
+          <p class="qa-q">相手のどこに惹かれましたか？</p>
+        </div>
+        <div class="qa-answers">
+          <div>
+            <div class="qa-who groom">新郎 陽斗</div>
+            <p class="qa-ans-text">どんな時でも周りを笑顔にできる明るさと、芯のある強さに惹かれました。</p>
+          </div>
+          <div>
+            <div class="qa-who bride">新婦 葵</div>
+            <p class="qa-ans-text">頼りがいがあって、いつも全力で隣に立ってくれるところが好きです。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item rv d2">
+        <div class="qa-left">
+          <span class="qa-num">03</span>
+          <p class="qa-q">思い出に残るデートは？</p>
+        </div>
+        <div class="qa-answers">
+          <div>
+            <div class="qa-who groom">新郎 陽斗</div>
+            <p class="qa-ans-text">初めてふたりで行った映画の帰り道、雨の中で傘をさして話し続けたこと。</p>
+          </div>
+          <div>
+            <div class="qa-who bride">新婦 葵</div>
+            <p class="qa-ans-text">誕生日にサプライズで連れて行ってもらったディナー。今でも忘れられません。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item rv">
+        <div class="qa-left">
+          <span class="qa-num">04</span>
+          <p class="qa-q">相手の好きなところは？</p>
+        </div>
+        <div class="qa-answers">
+          <div>
+            <div class="qa-who groom">新郎 陽斗</div>
+            <p class="qa-ans-text">料理が上手で、いつも温かい空間を作ってくれるところ。家に帰るのが楽しみです。</p>
+          </div>
+          <div>
+            <div class="qa-who bride">新婦 葵</div>
+            <p class="qa-ans-text">仕事も遊びも全力で、一緒にいると毎日が充実して感じられるところ。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item rv d1">
+        <div class="qa-left">
+          <span class="qa-num">05</span>
+          <p class="qa-q">ゲストの皆様へ</p>
+        </div>
+        <div class="qa-answers">
+          <div>
+            <div class="qa-who groom">新郎 陽斗</div>
+            <p class="qa-ans-text">今日は最高の一日にしましょう。皆さんと笑顔で過ごせることが何より嬉しいです。</p>
+          </div>
+          <div>
+            <div class="qa-who bride">新婦 葵</div>
+            <p class="qa-ans-text">来てくださってありがとうございます。今日は思いきり楽しんでいってください！</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SCHEDULE
+══════════════════════════════════ -->
+<section class="schedule sec" id="schedule">
+  <div class="sch-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Schedule</span>
+      <h2 class="sec-title">当日のスケジュール</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="sch-grid">
+      <div class="sch-item rv d1">
+        <span class="sch-label">Ceremony</span>
+        <div class="sch-time">12:00</div>
+        <div class="sch-title">挙　式</div>
+        <p class="sch-detail">ホテルグランドパレス東京<br>セントグレース大聖堂<br>受付開始 11:30</p>
+      </div>
+      <div class="sch-vline rv"></div>
+      <div class="sch-item rv d2">
+        <span class="sch-label">Reception</span>
+        <div class="sch-time">13:30</div>
+        <div class="sch-title">披露宴</div>
+        <p class="sch-detail">ホテルグランドパレス東京<br>ロイヤルホール<br>終宴予定 17:30</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MENU
+══════════════════════════════════ -->
+<section class="menu sec" id="menu">
+  <div class="menu-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Menu</span>
+      <h2 class="sec-title">御献立</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="menu-card rv d1">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <div class="menu-course">
+        <span class="mc-name">Amuse-Bouche</span>
+        <p class="mc-jp">アミューズ</p>
+        <p class="mc-desc">一口前菜の盛り合わせ</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Soup</span>
+        <p class="mc-jp">スープ</p>
+        <p class="mc-desc">コンソメスープ　オマール海老のラビオリ添え</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Hors d'œuvre</span>
+        <p class="mc-jp">オードブル</p>
+        <p class="mc-desc">季節野菜のテリーヌ、スモークサーモンのマリネ</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Fish</span>
+        <p class="mc-jp">魚料理</p>
+        <p class="mc-desc">真鯛のポワレ　ソース・ヴィエルジュ</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Meat</span>
+        <p class="mc-jp">肉料理</p>
+        <p class="mc-desc">国産牛フィレ肉のロースト　黒トリュフソース</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Dessert</span>
+        <p class="mc-jp">デザート</p>
+        <p class="mc-desc">苺のムース　シャンパンジュレ添え</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course">
+        <span class="mc-name">Wedding Cake</span>
+        <p class="mc-jp">ウェディングケーキ</p>
+        <p class="mc-desc">フレッシュフルーツのウェディングケーキ</p>
+      </div>
+      <hr class="menu-hr">
+      <div class="menu-course" style="margin-bottom:0">
+        <span class="mc-name">Beverage</span>
+        <p class="mc-jp">お飲み物</p>
+        <p class="mc-desc">乾杯：シャンパーニュ　／　白ワイン：ブルゴーニュ シャルドネ<br>赤ワイン：ボルドー カベルネ・ソーヴィニヨン　／　ソフトドリンク各種</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SEATING
+══════════════════════════════════ -->
+<section class="seating sec" id="seating">
+  <div class="seating-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Seating Chart</span>
+      <h2 class="sec-title">席次表</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="seating-room rv d1">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <div class="seat-head">
+        <span class="seat-head-label">高砂席</span>
+        <div class="seat-head-names">田中 陽斗　◆　佐藤 葵</div>
+      </div>
+      <div class="seat-grid">
+        <div class="seat-table">
+          <span class="st-label">Table 1 — 主賓（新郎側）</span>
+          <div class="st-name">主賓テーブル</div>
+          <ul class="st-guests">
+            <li>田中 太郎 様</li><li>鈴木 一郎 様</li><li>山田 次郎 様</li>
+          </ul>
+        </div>
+        <div class="seat-table">
+          <span class="st-label">Table 2 — 主賓（新婦側）</span>
+          <div class="st-name">主賓テーブル</div>
+          <ul class="st-guests">
+            <li>渡辺 健 様</li><li>中村 勝 様</li><li>小林 誠 様</li>
+          </ul>
+        </div>
+        <div class="seat-table">
+          <span class="st-label">Table 3 — 友人（新郎側）</span>
+          <div class="st-name">友人テーブル</div>
+          <ul class="st-guests">
+            <li>加藤 大輔 様</li><li>木村 拓 様</li><li>井上 翔 様</li><li>岡田 健 様</li>
+          </ul>
+        </div>
+        <div class="seat-table">
+          <span class="st-label">Table 4 — 友人（新婦側）</span>
+          <div class="st-name">友人テーブル</div>
+          <ul class="st-guests">
+            <li>高橋 桃子 様</li><li>伊藤 さくら 様</li><li>山本 あかり 様</li><li>田中 えみ 様</li>
+          </ul>
+        </div>
+        <div class="seat-table">
+          <span class="st-label">Table 5 — 親族（新郎側）</span>
+          <div class="st-name">親族テーブル</div>
+          <ul class="st-guests">
+            <li>田中 和夫</li><li>田中 幸子</li><li>田中 隼人</li><li>田中 美穂</li>
+          </ul>
+        </div>
+        <div class="seat-table">
+          <span class="st-label">Table 6 — 親族（新婦側）</span>
+          <div class="st-name">親族テーブル</div>
+          <ul class="st-guests">
+            <li>佐藤 誠</li><li>佐藤 理恵</li><li>佐藤 翔</li><li>佐藤 葵子</li>
+          </ul>
+        </div>
+      </div>
+      <div class="seat-entrance">
+        <span>◆　入　口　◆</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GALLERY
+══════════════════════════════════ -->
+<section class="gallery sec" id="gallery">
+  <div class="gallery-inner">
+    <div class="sec-head rv">
+      <span class="sec-tag">Gallery</span>
+      <h2 class="sec-title">フォトギャラリー</h2>
+      <div class="adeco"><div class="adeco-d"></div></div>
+    </div>
+    <div class="gallery-grid rv d1">
+      <div class="gallery-item">
+        <img src="photos/結婚式の写真　カラードレス (1).jpg" alt="">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/フォトウエディング.jpg" alt="" style="object-position:center top">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/結婚　プロポーズシーン.jpg" alt="" style="object-position:center 20%">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/結婚式の写真　カラードレス.jpg" alt="" style="object-position:center top">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/結婚式の写真 (1).jpg" alt="" style="object-position:center 30%">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/結婚式の写真.jpg" alt="" style="object-position:center 25%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="ft-corner tl"></div><div class="ft-corner tr"></div>
+  <p class="ft-names">田中 陽斗 <em>◆</em> 佐藤 葵</p>
+  <p class="ft-date">2025 · 10 · 18　Hotel Grand Palace Tokyo</p>
+</footer>
+
+<script>
+function toggleNav(){
+  const nav=document.getElementById('nav');
+  const drawer=document.getElementById('drawer');
+  nav.classList.toggle('open');
+  drawer.classList.toggle('open');
+}
+function closeNav(){
+  document.getElementById('nav').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+const io=new IntersectionObserver(
+  es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),
+  {threshold:.08}
+);
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
